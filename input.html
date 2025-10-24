@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация | Albion Wiki</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #F0FAFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    .header-images {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      padding: 30px 0 15px;
+      flex-wrap: wrap;
+    }
+
+    .header-images img {
+      height: auto;
+      display: block;
+    }
+
+    .header-images img:first-child {
+      width: 140px; 
+    }
+
+    .header-images img:last-child {
+      width: 260px; 
+    }
+
+
+    .container {
+      background: #ffffff;
+      padding: 30px 25px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      margin-bottom: 40px;
+    }
+
+    .container h2 {
+      margin-top: 0;
+      margin-bottom: 25px;
+      font-size: 22px;
+      color: #333;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+      text-align: left;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 4px rgba(96,165,250,0.4);
+      outline: none;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .login {
+      background-color: #f97316;
+    }
+    .login:hover {
+      background-color: #ea580c;
+    }
+
+    .register {
+      background-color: #ef4444;
+    }
+    .register:hover {
+      background-color: #dc2626;
+    }
+    .register-button {
+  display: inline-block;
+  text-align: center;
+  background-color: #ef4444;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.1s;
+}
+.register-button:hover {
+  background-color: #dc2626;
+}
+.register-button:active {
+  transform: scale(0.98);
+}
+
+    @media (max-width: 480px) {
+      .header-images {
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px 0 10px;
+      }
+      .header-images img:first-child {
+        width: 120px;
+      }
+      .header-images img:last-child {
+        width: 200px;
+      }
+
+      .container {
+        border-radius: 0;
+        width: 100%;
+        box-shadow: none;
+        padding: 20px 15px;
+      }
+
+      .container h2 {
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+
+      input {
+        font-size: 14px;
+      }
+
+      button {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-images">
+    <img src="images/image 12.png" alt="Мечи">
+    <img src="images/Albion Wiki.png" alt="Albion Wiki">
+  </div>
+
+
+  <div class="container">
+    <h2>Вход в систему</h2>
+    <form>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Введите email" required>
+
+      <label for="password">Пароль</label>
+      <input type="password" id="password" name="password" placeholder="Введите пароль" required>
+
+      <div class="buttons">
+        <button type="submit" class="login" onclick="location.href='main.html'">Войти</button>
+        <a href="register.html" class="register-button ">Зарегистрироваться</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

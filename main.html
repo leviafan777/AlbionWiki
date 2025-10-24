@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Albion Wiki</title>
+  <style>
+    :root{
+      --bg:#F8FFFF;
+      --card:#fff;
+      --text:#222;
+      --shadow: 0 6px 14px rgba(0,0,0,.08);
+      --shadow-hover: 0 10px 24px rgba(0,0,0,.12);
+      --radius:16px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:var(--bg);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    header{
+      padding:24px 16px 8px;
+      display:flex;
+      justify-content:center;
+    }
+    header img{max-width:520px;width:100%;height:auto;}
+
+
+    .grid{
+      width:100%;
+      max-width:1100px;
+      margin:24px auto 48px;
+      padding:0 20px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:28px;
+    }
+
+
+    .card{
+      text-decoration:none;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ 
+      transform: translateY(-4px);
+      box-shadow:var(--shadow-hover);
+    }
+
+    .card-top{
+      height:150px;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px;
+      overflow:hidden;
+   
+    }
+
+
+    .card-top img{
+      max-width:100%;
+      max-height:100%;
+      width:auto;
+      height:auto;
+      object-fit:contain;
+      display:block;
+    }
+
+  
+    .card-top.c-gray   { background:#96909e; }
+    .card-top.c-green  { background:#a9c795; }
+    .card-top.c-pink   { background:#efb8b0; }
+    .card-top.c-yellow { background:#f6e37d; }
+    .card-top.c-peach  { background:#eecdb8; }
+    .card-top.c-lilac  { background:#c8c0cf; }
+
+    .card-bottom{
+      padding:16px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-top:1px solid #eee;
+    }
+    .label{
+      font-size:16px;
+      color:var(--text);
+    }
+    .arrow{
+      width:36px;height:36px;border-radius:10px;
+      background:#1f1f1f; color:#fff;
+      display:inline-flex; align-items:center; justify-content:center;
+      font-size:18px;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .arrow:hover{ transform: translateX(2px); background:#000 }
+
+   
+    @media (max-width:900px){
+      .grid{ grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width:600px){
+      .grid{ grid-template-columns: 1fr; }
+      .card-top{ height:120px; padding:10px; }
+    }
+
+    footer{
+      margin-top:auto;
+      background:#fff;
+      border-top:1px solid #ddd;
+      box-shadow:0 -2px 8px rgba(0,0,0,.05);
+      padding:14px 0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:120px;
+    }
+    footer img{
+      width:40px;height:40px;cursor:pointer;
+      transition:transform .2s ease;
+    }
+    footer img:hover{ transform:scale(1.15); }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="images/Albion Wiki.png" alt="Albion Wiki">
+  </header>
+
+  <main class="grid">
+    <a href="#" class="card">
+      <div class="card-top c-gray"><img src="images/photo4.png" alt="Оружие"></div>
+      <div class="card-bottom">
+        <span class="label">Оружие</span>
+        <span class="arrow">➜</span>
+      </div>
+    </a>
+
+    <a href="#" class="card">
+      <div class="card-top c-green"><img src="images/photo3.png" alt="Билды"></div>
+      <div class="card-bottom">
+        <span class="label">Билды</span>
+        <span class="arrow">➜</span>
+      </div>
+    </a>
+
+    <a href="#" class="card">
+      <div class="card-top c-pink"><img src="images/photo5.png" alt="Города"></div>
+      <div class="card-bottom">
+        <span class="label">Города</span>
+        <span class="arrow">➜</span>
+      </div>
+    </a>
+
+    <a href="#" class="card">
+      <div class="card-top c-yellow"><img src="images/photo6.png" alt="Ресурсы"></div>
+      <div class="card-bottom">
+        <span class="label">Ресурсы</span>
+        <span class="arrow">➜</span>
+      </div>
+    </a>
+
+    <a href="#" class="card">
+      <div class="card-top c-peach"><img src="images/photo1.png" alt="Крафт"></div>
+      <div class="card-bottom">
+        <span class="label">Крафт</span>
+        <span class="arrow">➜</span>
+      </div>
+    </a>
+
+    <a href="#" class="card">
+      <div class="card-top c-lilac"><img src="images/photo2.png" alt="Гильдии"></div>
+      <div class="card-bottom">
+        <span class="label">Гильдии</span>
+        <span class="arrow">➜</span>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    <img src="images/Icon (1).png" alt="Дом">
+    <img src="images/Icon.png" alt="Настройки">
+  </footer>
+</body>
+</html>
