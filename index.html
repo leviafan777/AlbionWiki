@@ -2,184 +2,93 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>Регистрация | Albion Wiki</title>
   <style>
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
-      background-color: #F0FAFF;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      min-height: 100vh;
+    :root{
+      --bg:#F0FAFF; --text:#333; --muted:#64748b;
+      --accent:#f97316; --accent-h:#ea580c;
+      --secondary:#64748b; --secondary-h:#475569;
+      --card:#fff; --shadow:0 6px 18px rgba(0,0,0,.12);
+      --radius:15px;
     }
-
-    /* Логотипы */
-    .header-images {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 25px;
-      padding: 30px 0 15px;
-      flex-wrap: wrap;
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:"Segoe UI",Arial,sans-serif;
+      background:var(--bg); min-height:100vh;
+      display:flex; flex-direction:column; align-items:center;
     }
-
-    .header-images img {
-      height: auto;
-      display: block;
+    .header-images{
+      width:100%; display:flex; justify-content:center; align-items:center;
+      gap:24px; padding:28px 0 14px; flex-wrap:wrap;
     }
+    .header-images img{display:block; height:auto}
+    .header-images img:first-child{width:120px}
+    .header-images img:last-child{width:240px}
 
-    .header-images img:first-child {
-      width: 140px;
+    .container{
+      background:var(--card);
+      width:92%; max-width:420px;
+      padding:26px 22px; border-radius:var(--radius);
+      box-shadow:var(--shadow); margin:0 0 40px;
     }
+    h2{margin:0 0 22px; text-align:center; color:var(--text); font-size:22px}
 
-    .header-images img:last-child {
-      width: 260px;
+    label{display:block; margin:0 0 6px; color:var(--text); font-size:15px}
+    input{
+      width:100%; padding:12px; margin:0 0 16px;
+      border:1px solid #cfd4dd; border-radius:8px; font-size:15px;
+      transition:border-color .2s, box-shadow .2s; background:#fff;
     }
+    input:focus{border-color:#60a5fa; box-shadow:0 0 4px rgba(96,165,250,.4); outline:none}
 
-    /* Форма */
-    .container {
-      background: #ffffff;
-      padding: 30px 25px;
-      border-radius: 15px;
-      width: 90%;
-      max-width: 420px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
-      margin-bottom: 40px;
+    .buttons{display:flex; flex-direction:column; gap:10px; margin-top:10px}
+    .btn{
+      display:inline-block; width:100%; text-align:center; text-decoration:none;
+      padding:12px; border:none; border-radius:8px; font-weight:700; font-size:16px; cursor:pointer; color:#fff;
+      transition:transform .1s, background-color .2s;
     }
+    .btn:active{transform:scale(.98)}
+    .btn--primary{background:var(--accent)}
+    .btn--primary:hover{background:var(--accent-h)}
+    .btn--secondary{background:var(--secondary)}
+    .btn--secondary:hover{background:var(--secondary-h)}
 
-    .container h2 {
-      margin-top: 0;
-      margin-bottom: 25px;
-      font-size: 22px;
-      color: #333;
-      text-align: center;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 15px;
-      text-align: left;
-      color: #333;
-    }
-
-    input {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 18px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 15px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    input:focus {
-      border-color: #60a5fa;
-      box-shadow: 0 0 4px rgba(96,165,250,0.4);
-      outline: none;
-    }
-
-    .buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    button {
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      color: #fff;
-      transition: background-color 0.2s, transform 0.1s;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .register {
-      background-color: #f97316;
-    }
-    .register:hover {
-      background-color: #ea580c;
-    }
-
-    .login {
-      background-color: #64748b;
-    }
-    .login:hover {
-      background-color: #475569;
-    }
-
-    /* Мобильная адаптация */
-    @media (max-width: 480px) {
-      .header-images {
-        flex-direction: column;
-        gap: 10px;
-        padding: 20px 0 10px;
-      }
-      .header-images img:first-child {
-        width: 120px;
-      }
-      .header-images img:last-child {
-        width: 200px;
-      }
-
-      .container {
-        border-radius: 0;
-        width: 100%;
-        box-shadow: none;
-        padding: 20px 15px;
-      }
-
-      .container h2 {
-        font-size: 20px;
-        margin-bottom: 20px;
-      }
-
-      input {
-        font-size: 14px;
-      }
-
-      button {
-        font-size: 15px;
-      }
+    @media (max-width:480px){
+      .header-images{gap:10px; padding:20px 0 10px}
+      .header-images img:first-child{width:100px}
+      .header-images img:last-child{width:200px}
+      .container{width:100%; border-radius:0; box-shadow:none; padding:20px 16px}
+      h2{font-size:20px; margin-bottom:18px}
+      input{font-size:14px}
+      .btn{font-size:15px}
     }
   </style>
 </head>
 <body>
-
   <div class="header-images">
     <img src="images/image 12.png" alt="Мечи">
     <img src="images/Albion Wiki.png" alt="Albion Wiki">
   </div>
 
-
   <div class="container">
     <h2>Регистрация</h2>
-    <form>
+    <form action="main.html" method="get">
       <label for="username">Имя пользователя</label>
-      <input type="text" id="username" name="username" placeholder="Введите имя" required>
+      <input id="username" name="username" type="text" placeholder="Введите имя" required>
 
       <label for="email">Email</label>
-      <input type="email" id="email" name="email" placeholder="Введите email" required>
+      <input id="email" name="email" type="email" placeholder="Введите email" required>
 
       <label for="password">Пароль</label>
-      <input type="password" id="password" name="password" placeholder="Введите пароль" required>
+      <input id="password" name="password" type="password" placeholder="Введите пароль" required>
 
       <label for="confirm">Подтверждение пароля</label>
-      <input type="password" id="confirm" name="confirm" placeholder="Повторите пароль" required>
+      <input id="confirm" name="confirm" type="password" placeholder="Повторите пароль" required>
 
       <div class="buttons">
-        <button type="button" class="register" onclick="location.href='input.html'">Зарегистрироваться</button>
-        <button type="button" class="login" onclick="location.href='input.html'">Уже есть аккаунт</button>
+        <button type="submit" class="btn btn--primary">Зарегистрироваться</button>
+        <a class="btn btn--secondary" href="input.html">Уже есть аккаунт</a>
       </div>
     </form>
   </div>
